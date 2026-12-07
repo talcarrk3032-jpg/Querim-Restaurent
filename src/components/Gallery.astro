@@ -1,0 +1,16 @@
+---
+import { Image } from 'astro:assets';
+import { photos } from '../data/photos';
+const list = [photos.coastFromHill, photos.calamari, photos.shackRow, photos.sunsetSun, photos.casuarinas, photos.masalaFish, photos.headland, photos.shackFront, photos.sunsetSand, photos.monsoonShore];
+---
+<section class="gallery" aria-labelledby="gallery-title">
+  <h2 class="h2" id="gallery-title" data-reveal>Through our guests’ cameras</h2>
+  <div class="strip">
+    {[...list, ...list].map((p, i) => (
+      <figure aria-hidden={i >= list.length ? 'true' : undefined}>
+        <Image src={p.src} alt={i >= list.length ? '' : p.alt} widths={[400, 700]} sizes="320px" loading="lazy" />
+      </figure>
+    ))}
+  </div>
+  <p class="credit">Every photo on this site was taken by a guest and shared on Google Maps.</p>
+</section>

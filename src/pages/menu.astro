@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { menu } from '../data/menu';
+import { site, wa } from '../data/site';
+const count = menu.reduce((n, g) => n + g.sections.reduce((m, s) => m + s.items.length, 0), 0);
+const isPrice = (p: string) => /^[\d/ ]+$/.test(p);
+const fmt = (p: string) => (isPrice(p) ? p.split('/').map((x) => `₹${x.trim()}`).join(' / ') : p);
+---
+<Base
+  page="/menu"
+  variant="menu"
+  title={`Menu · ${site.name}, Querim beach`}
+  description={`The menu at ${site.name} on Querim (Keri) beach: fresh seafood, Goan specials, breakfast, Indian, Chinese, juices and cocktails. Open 8 AM – 11 PM.`}
+>
+  <section class="menu-cover">
+    <div class="wrap">
+      <p class="kicker" style="color:#fff">Querim (Keri) beach · open 8 AM – 11 PM</p>
+      <h1>Ajoba Gods Gift<span>Beach Shack menu</span></h1>
+      <p>From breakfast eggs to the evening’s catch. Fish and seafood are bought fresh, so they’re priced by size and season — ask what came in today.</p>
+      <div class="contacts">
+        <a class="btn marigold" href={wa('Hi Ajoba! What’s the fresh catch today?')} target="_blank" rel="noopener"><Icon name="wa" />Today’s catch?</a>
+        <a class="btn light" href={`tel:${site.phone}`}><Icon name="phone" />{site.phoneDisplay}</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="menu-tools">
+    <div class="wrap">
+      <nav class="cats" aria-label="Menu sections" data-cats>
+        {menu.map((g) => <a href={`#${g.id}`}>{g.title}</a>)}
+      </nav>
+      <label class="search">
+        <span class="sr">Search the menu</span>
+        <Icon name="search" />
+        <input type="search" placeholder={`Search ${count} dishes…`} data-msearch />
+      </label>
+    </div>
+  </div>
+
+  <section class="menu-body">
+    <div class="wrap">
+      {menu.map((g) => (
+        <section class="mgroup" id={g.id} data-mgroup aria-labelledby={`${g.id}-t`}>
+          <header data-reveal>
+            <h2 id={`${g.id}-t`}>{g.title}</h2>
+            {g.blurb && <p>{g.blurb}</p>}
+          </header>
+          <div class="msections">
+            {g.sections.map((s) => (
+              <div class="msection" data-msection>
+                <h3>{s.title}</h3>
+                {s.note && <p class="snote">{s.note}</p>}
+                {s.items.map((i) => (
+                  <div class="mitem" data-mitem data-text={`${i.name} ${i.desc ?? ''} ${s.title}`.toLowerCase()}>
+                    <span class="n">{i.name}{i.fav && <span class="fav" title="Praised in our Google reviews">guests’ pick</span>}</span>
+                    <span class={`p${isPrice(i.price) ? '' : ' mkt'}`}>{fmt(i.price)}</span>
+                    {i.desc && <span class="d">{i.desc}</span>}
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </section>
+      ))}
+      <p class="menu-empty" hidden data-mempty>Nothing matches that — ask us, we might still make it.</p>
+      <div class="menu-foot">
+        <p><b>About prices:</b> in Indian rupees. Prices can change with the season; fish and seafood are priced by size on the day. Please check with our team when you order.</p>
+        <p><b>Allergies or no spice?</b> Tell us when you order and the kitchen will adjust.</p>
+        <p>Spirits are served by 30 ml / 60 ml. Alcohol is served to adults only, within Goa’s legal drinking age. Please drink responsibly.</p>
+      </div>
+    </div>
+  </section>
+</Base>

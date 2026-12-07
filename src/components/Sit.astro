@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import { photos } from '../data/photos';
+const ways = [
+  { p: photos.sunbeds, title: 'Sunbeds & umbrellas', text: 'Loungers with towels, right on the sand and facing the water. Swim, sleep, repeat — we bring the food and drinks to you.' },
+  { p: photos.shackChairs, title: 'Tables under the thatch', text: 'Cane chairs and big tables in the shade of the palm-thatch roof. The best spot for a long lunch with the whole gang.' },
+  { p: photos.nightLights, title: 'Evenings under the lights', text: 'When the sun goes down the string lights come on. Dinner with the sound of the waves, a few steps from the sea.' },
+];
+---
+<section class="section sit" id="sit" aria-labelledby="sit-title">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <div>
+        <p class="kicker">Pick your spot</p>
+        <h2 class="h2" id="sit-title">Three ways to spend the day</h2>
+      </div>
+      <p class="lede">Come for breakfast and stay for the sunset — plenty of guests do.</p>
+    </div>
+    <div class="cards3">
+      {ways.map((w) => (
+        <article class="wcard" data-reveal>
+          <div class="ph"><Image src={w.p.src} alt={w.p.alt} widths={[480, 800]} sizes="(max-width: 860px) 92vw, 33vw" loading="lazy" /></div>
+          <div class="body"><h3>{w.title}</h3><p>{w.text}</p></div>
+        </article>
+      ))}
+    </div>
+    <div class="note-card" data-reveal>
+      <span aria-hidden="true">☂</span>
+      <p><b>Good to know:</b> sunbed charges can change through the season — just ask our team before you settle in, and we’ll tell you how it works that day.</p>
+    </div>
+  </div>
+</section>

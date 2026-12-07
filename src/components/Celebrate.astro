@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { photos } from '../data/photos';
+import { site } from '../data/site';
+// String lights across the top of the section.
+const n = 28;
+const bulbs = Array.from({ length: n }, (_, i) => {
+  const x = (i / (n - 1)) * 1600;
+  const y = 18 + 26 * Math.sin(Math.PI * ((x / 400) % 1));
+  return { x, y };
+});
+const colors = ['#ffc83d', '#ff7a59', '#7fe0c9', '#ffd9a0', '#f2a0ff'];
+---
+<section class="section celebrate" id="celebrate" aria-labelledby="celebrate-title">
+  <svg class="lights" viewBox="0 0 1600 70" preserveAspectRatio="none" aria-hidden="true">
+    <path d={`M0 18 ${bulbs.map((b) => `L${b.x.toFixed(0)} ${b.y.toFixed(1)}`).join(' ')}`} fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5" />
+    {bulbs.map((b, i) => <circle cx={b.x.toFixed(0)} cy={(b.y + 7).toFixed(1)} r="5" fill={colors[i % colors.length]} data-bulb />)}
+  </svg>
+  <div class="wrap grid">
+    <div data-reveal>
+      <p class="kicker">Birthdays, groups & beach dinners</p>
+      <h2 class="h2" id="celebrate-title">Celebrate with your feet in the sand</h2>
+      <p class="lede">Birthdays, anniversaries, a big group of friends or a whole family — tell us the date and how many of you there are, and we’ll set up the tables, the lights and the seafood.</p>
+      <form class="form" data-celebrate data-wa={site.whatsapp}>
+        <label>Your name<input name="name" autocomplete="name" required placeholder="Name" /></label>
+        <label>Date<input name="date" type="date" required /></label>
+        <label>Guests<input name="guests" type="number" min="1" max="200" value="8" required /></label>
+        <label>Occasion
+          <select name="occasion">
+            <option>Birthday</option><option>Anniversary</option><option>Group dinner</option><option>Family lunch</option><option>Something else</option>
+          </select>
+        </label>
+        <label class="full">Anything else?<textarea name="note" rows="2" placeholder="Cake, time, food preferences…"></textarea></label>
+        <button class="btn marigold" type="submit"><Icon name="wa" />Send on WhatsApp</button>
+        <small>This opens WhatsApp with your message ready to send to {site.whatsappDisplay}. Nothing is stored on this website.</small>
+      </form>
+    </div>
+    <div data-reveal>
+      <figure>
+        <Image src={photos.nightLights.src} alt={photos.nightLights.alt} widths={[600, 1000]} sizes="(max-width: 860px) 92vw, 45vw" loading="lazy" />
+      </figure>
+      <blockquote>“I have celebrated my 50th birthday at this Shake last year. Enjoyed a lot.”<cite>Nitin Shankardas, Google review</cite></blockquote>
+    </div>
+  </div>
+</section>

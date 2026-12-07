@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base page="/404" title={`Lost at sea · ${site.name}`} description="This page drifted away." noindex>
+  <section class="lost">
+    <h1>Lost at sea.</h1>
+    <p>This page drifted off with the tide. The shack is still here, though.</p>
+    <a class="btn light" href="/">Back to the beach</a>
+  </section>
+</Base>

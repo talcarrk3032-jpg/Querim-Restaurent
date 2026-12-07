@@ -1,0 +1,35 @@
+---
+import { reviews } from '../data/reviews';
+import { site } from '../data/site';
+---
+<section class="section reviews" id="reviews" aria-labelledby="reviews-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div data-reveal>
+        <p class="kicker">Straight from Google</p>
+        <h2 class="h2" id="reviews-title">What our guests say</h2>
+        <p class="lede">Real reviews, word for word. Read them all — or add yours — on Google.</p>
+      </div>
+      <div data-reveal>
+        <div class="score">
+          <b>{site.rating}</b>
+          <div><span class="stars" aria-hidden="true">★★★★★</span><small>{site.ratingCount} Google reviews</small></div>
+        </div>
+        <div class="rnav" style="margin-top:1rem">
+          <button type="button" data-rprev aria-label="Previous reviews">←</button>
+          <button type="button" data-rnext aria-label="More reviews">→</button>
+          <a class="btn ghost" href={site.reviewsUrl} target="_blank" rel="noopener">All reviews</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="rtrack" data-rtrack tabindex="0" aria-label="Guest reviews">
+    {reviews.map((r) => (
+      <article class="rcard" data-rcard>
+        <span class="stars" aria-label={`${r.stars} out of 5 stars`}>{'★'.repeat(r.stars)}</span>
+        <blockquote>{r.text}</blockquote>
+        <footer><b>{r.name}</b><a href={r.url} target="_blank" rel="noopener">{r.date} · Google</a></footer>
+      </article>
+    ))}
+  </div>
+</section>

@@ -1,0 +1,80 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { photos } from '../data/photos';
+import { site, wa } from '../data/site';
+---
+<section class="section findus" id="find-us" aria-labelledby="find-title">
+  <div class="wrap grid">
+    <div data-reveal>
+      <p class="kicker">At the top of Goa</p>
+      <h2 class="h2" id="find-title">Find us on the sand</h2>
+      <p class="lede">We’re on Querim (Keri) beach, the northernmost beach in Goa, next to the Ajoba temple. Search “{site.name}” on Google Maps, or tap below.</p>
+      <div class="facts">
+        <div class="fact"><span class="ic"><Icon name="clock" /></span><div><h3>Open every day</h3><p>8:00 AM – 11:00 PM · <span data-status><span>Open daily</span></span></p></div></div>
+        <div class="fact"><span class="ic"><Icon name="pin" /></span><div><h3>Address</h3><p>{site.address.line}</p></div></div>
+        <div class="fact"><span class="ic"><Icon name="wa" /></span><div><h3>WhatsApp</h3><p><a href={wa('Hi Ajoba! ')} target="_blank" rel="noopener">{site.whatsappDisplay}</a></p></div></div>
+        <div class="fact"><span class="ic"><Icon name="phone" /></span><div><h3>Call</h3><p><a href={`tel:${site.phone}`}>{site.phoneDisplay}</a></p></div></div>
+        <div class="fact"><span class="ic"><Icon name="insta" /></span><div><h3>Instagram</h3><p><a href={`https://www.instagram.com/${site.instagram}/`} target="_blank" rel="noopener">@{site.instagram}</a></p></div></div>
+      </div>
+      <div class="ctas" style="display:flex;flex-wrap:wrap;gap:.7rem">
+        <a class="btn orange" href={site.directionsUrl} target="_blank" rel="noopener"><Icon name="pin" />Get directions</a>
+        <a class="btn ghost" href={site.mapsUrl} target="_blank" rel="noopener">Open in Google Maps</a>
+      </div>
+    </div>
+    <div data-reveal>
+      <div class="map-card">
+        <svg viewBox="0 0 520 600" role="img" aria-labelledby="map-title" data-map>
+          <title id="map-title">Sketch map: Querim beach runs north to the Tiracol river. The shack is on the beach beside the Ajoba temple; Arambol is to the south.</title>
+          <rect width="520" height="600" rx="14" fill="#cfe9ef" />
+          <!-- land -->
+          <path d="M250 0 H520 V600 H300 C290 520 270 470 262 420 C255 370 262 320 250 270 C240 220 236 170 240 120 C243 80 248 40 250 0 Z" fill="#f4e6c8" />
+          <!-- hills -->
+          <path d="M330 600 C350 540 400 520 420 470 C440 430 470 420 520 410 V600 Z" fill="#cfe0b0" />
+          <path d="M300 20 C340 40 380 30 420 60 C450 80 490 70 520 80 V0 H300 Z" fill="#cfe0b0" />
+          <!-- Tiracol river -->
+          <path d="M0 96 C120 104 200 92 252 98 C320 106 380 120 440 112 C480 108 500 120 520 124 V150 C490 146 470 136 440 140 C380 148 320 132 254 128 C200 122 120 132 0 126 Z" fill="#9fd3df" />
+          <!-- beach -->
+          <path class="draw" d="M246 140 C238 190 244 230 252 270 C264 320 258 370 264 420 C270 470 288 520 300 600" fill="none" stroke="#e8c98d" stroke-width="16" stroke-linecap="round" style="--len: 520" />
+          <!-- road -->
+          <path class="draw" d="M470 600 C450 540 420 500 390 450 C360 400 330 360 318 300 C308 250 300 200 296 150" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" style="--len: 520" />
+          <path class="draw" d="M470 600 C450 540 420 500 390 450 C360 400 330 360 318 300 C308 250 300 200 296 150" fill="none" stroke="#e0a458" stroke-width="2" stroke-dasharray="8 8" style="--len: 520" />
+          <!-- ferry -->
+          <path class="draw" d="M296 150 C300 128 302 118 306 96" fill="none" stroke="#13667f" stroke-width="2.5" stroke-dasharray="4 5" style="--len: 80" />
+          <!-- fort -->
+          <g transform="translate(300 60)">
+            <rect x="-16" y="-10" width="32" height="20" fill="#b9805a" />
+            <path d="M-16 -10 v-6 h6 v6 m4 0 v-6 h6 v6 m4 0 v-6 h6 v6" fill="#b9805a" />
+          </g>
+          <text x="330" y="58" font-family="Kalam, cursive" font-size="18" fill="#3b2a1d">Tiracol Fort</text>
+          <text x="40" y="118" font-family="Kalam, cursive" font-size="17" fill="#13667f" font-style="italic">Tiracol river</text>
+          <text x="314" y="142" font-family="Kalam, cursive" font-size="14" fill="#13667f">ferry</text>
+          <text x="60" y="330" font-family="Kalam, cursive" font-size="22" fill="#13667f" font-style="italic">Arabian Sea</text>
+          <text x="398" y="560" font-family="Kalam, cursive" font-size="17" fill="#3b2a1d">to Arambol ↓</text>
+          <text x="330" y="380" font-family="Kalam, cursive" font-size="16" fill="#3b2a1d">Querim village</text>
+          <!-- temple -->
+          <g transform="translate(288 236)">
+            <path d="M-10 10 h20 v-10 l-10 -14 l-10 14 z" fill="#e8742a" />
+            <path d="M0 -14 v-10 l9 4 -9 4" fill="#f2621b" />
+          </g>
+          <text x="306" y="240" font-family="Kalam, cursive" font-size="16" fill="#3b2a1d">Ajoba temple</text>
+          <!-- shack pin -->
+          <g data-pin transform="translate(256 262)">
+            <circle r="26" fill="#f2621b" opacity=".18"><animate attributeName="r" values="14;30;14" dur="2.4s" repeatCount="indefinite" /></circle>
+            <path d="M0 0 C-14 -16 -16 -24 -16 -30 a16 16 0 0 1 32 0 c0 6 -2 14 -16 30 Z" fill="#f2621b" stroke="#fff" stroke-width="2.5" />
+            <circle cy="-30" r="6" fill="#fff" />
+          </g>
+          <g transform="translate(70 230)">
+            <rect x="0" y="0" width="160" height="44" rx="10" fill="#23170f" />
+            <text x="80" y="28" text-anchor="middle" font-family="Bricolage Grotesque Variable, sans-serif" font-weight="700" font-size="16" fill="#ffc83d">Ajoba is here →</text>
+          </g>
+          <text x="500" y="590" text-anchor="end" font-family="sans-serif" font-size="11" fill="#7a6a5a">Sketch, not to scale</text>
+        </svg>
+      </div>
+      <div class="near">
+        <Image src={photos.ajobaTemple.src} alt={photos.ajobaTemple.alt} widths={[240]} sizes="120px" loading="lazy" />
+        <p><b>Look for the temple.</b> The Ajoba temple, with its saffron flags, sits just behind the beach (it’s on the cover of our menu, too). The shack is a short walk across the sand.</p>
+      </div>
+    </div>
+  </div>
+</section>

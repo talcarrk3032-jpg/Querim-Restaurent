@@ -1,0 +1,155 @@
+---
+// The hero is one day on Querim beach, drawn in SVG. Scrolling moves the clock
+// from 8 AM to 11 PM: the sun crosses the sky and sets into the sea, the sky
+// turns gold, pink and then dark, the shack's string lights come on and the stars come out.
+// All colours are CSS variables on .scene, tweened by scripts/motion.ts.
+import Icon from './Icon.astro';
+import { site, wa } from '../data/site';
+
+// Deterministic "random" stars.
+let seed = 7;
+const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const stars = Array.from({ length: 90 }, () => ({ x: rnd() * 1600, y: rnd() * 520, r: 0.6 + rnd() * 1.6, o: 0.4 + rnd() * 0.6 }));
+// String lights hanging under the shack roof.
+const bulbs = Array.from({ length: 14 }, (_, i) => {
+  const t = i / 13;
+  const x = 40 + t * 520;
+  const y = 610 + Math.sin(t * Math.PI * 2) * 0 + 26 * Math.sin(Math.PI * ((t * 2) % 1));
+  return { x, y };
+});
+// Zigzag thatch fringe along the roof edge (0 → 610).
+const fringe = `M0 610 ${Array.from({ length: 22 }, () => 'l14 20 14 -20').join(' ')}`;
+// One repeating wave shape, 800 wide, drawn twice for a seamless loop.
+const wave = (y: number, amp: number) => {
+  let d = `M0 ${y}`;
+  for (let x = 0; x < 2400; x += 100) d += ` Q${x + 50} ${y - amp} ${x + 100} ${y}`;
+  return d + ` V1000 H0 Z`;
+};
+---
+<section class="hero" aria-labelledby="hero-title" data-hero>
+  <svg class="scene" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true" data-scene>
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" style="stop-color: var(--s1)" />
+        <stop offset="0.6" style="stop-color: var(--s2)" />
+        <stop offset="1" style="stop-color: var(--s3)" />
+      </linearGradient>
+      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" style="stop-color: var(--sea1)" />
+        <stop offset="1" style="stop-color: var(--sea2)" />
+      </linearGradient>
+      <radialGradient id="glow">
+        <stop offset="0" style="stop-color: var(--sun); stop-opacity: 0.85" />
+        <stop offset="1" style="stop-color: var(--sun); stop-opacity: 0" />
+      </radialGradient>
+      <radialGradient id="bulbglow">
+        <stop offset="0" stop-color="#ffd27a" stop-opacity="0.9" />
+        <stop offset="1" stop-color="#ffb347" stop-opacity="0" />
+      </radialGradient>
+      <clipPath id="above-sea"><rect x="0" y="0" width="1600" height="640" /></clipPath>
+    </defs>
+
+    <rect width="1600" height="1000" fill="url(#sky)" />
+    <g class="stars" style="opacity: var(--stars)">
+      {stars.map((s) => <circle cx={s.x.toFixed(1)} cy={s.y.toFixed(1)} r={s.r.toFixed(2)} fill="#fff" opacity={s.o.toFixed(2)} />)}
+    </g>
+
+    <g clip-path="url(#above-sea)">
+      <g data-sun style="transform: translate(var(--sunx), var(--suny))">
+        <circle cx="0" cy="0" r="260" fill="url(#glow)" />
+        <circle cx="0" cy="0" r="62" style="fill: var(--sun)" />
+      </g>
+    </g>
+
+    <g style="opacity: var(--clouds)">
+      <g class="cloud c1"><ellipse cx="200" cy="170" rx="120" ry="26" style="fill: var(--cloud)" /><ellipse cx="250" cy="150" rx="70" ry="30" style="fill: var(--cloud)" /></g>
+      <g class="cloud c2"><ellipse cx="700" cy="110" rx="150" ry="22" style="fill: var(--cloud)" opacity=".8" /><ellipse cx="660" cy="94" rx="70" ry="24" style="fill: var(--cloud)" opacity=".8" /></g>
+      <g class="cloud c3"><ellipse cx="1100" cy="230" rx="100" ry="18" style="fill: var(--cloud)" opacity=".7" /></g>
+    </g>
+
+    <g class="bird"><path class="flap" d="M300 260 q10 -10 20 0 q10 -10 20 0" fill="none" style="stroke: var(--bird)" stroke-width="3" stroke-linecap="round" /></g>
+    <g class="bird b2"><path class="flap" d="M200 320 q8 -8 16 0 q8 -8 16 0" fill="none" style="stroke: var(--bird)" stroke-width="2.5" stroke-linecap="round" /></g>
+
+    <!-- Headland at the north end of the beach -->
+    <path d="M1040 642 C1120 630 1170 585 1240 560 C1300 538 1330 500 1400 492 C1470 486 1530 510 1600 520 L1600 642 Z" style="fill: var(--hill)" />
+    <path d="M1240 560 c6 -14 16 -14 20 -2 c6 -12 18 -10 20 2 c8 -10 18 -6 18 6 M1380 496 c4 -12 14 -12 18 -2 c6 -10 16 -8 18 4" fill="none" style="stroke: var(--hill)" stroke-width="10" stroke-linecap="round" />
+
+    <!-- Sea -->
+    <rect x="0" y="640" width="1600" height="360" fill="url(#sea)" />
+    <g style="opacity: var(--glint)" data-glint>
+      <g style="transform: translateX(var(--sunx))">
+        <rect x="-70" y="648" width="140" height="5" rx="2.5" style="fill: var(--sun)" />
+        <rect x="-50" y="664" width="100" height="5" rx="2.5" style="fill: var(--sun)" opacity=".8" />
+        <rect x="-90" y="682" width="180" height="5" rx="2.5" style="fill: var(--sun)" opacity=".6" />
+        <rect x="-40" y="702" width="80" height="5" rx="2.5" style="fill: var(--sun)" opacity=".55" />
+        <rect x="-110" y="726" width="220" height="6" rx="3" style="fill: var(--sun)" opacity=".4" />
+        <rect x="-60" y="754" width="120" height="6" rx="3" style="fill: var(--sun)" opacity=".35" />
+      </g>
+    </g>
+    <path class="wave w1" d={wave(700, 6)} style="fill: var(--wave1)" />
+    <path class="wave w2" d={wave(760, 9)} style="fill: var(--wave2)" />
+    <path class="wave w3" d={wave(820, 12)} style="fill: var(--foam)" opacity=".9" />
+
+    <!-- Sand -->
+    <path d="M0 846 C300 826 700 840 1000 832 C1250 826 1450 836 1600 828 L1600 1000 L0 1000 Z" style="fill: var(--sand)" />
+
+    <g class="shack">
+    <!-- Casuarinas behind the shack -->
+    <g style="fill: var(--trees)">
+      <path d="M-20 860 L30 560 L80 860 Z" opacity=".9" />
+      <path d="M40 860 L100 500 L160 860 Z" />
+      <path d="M560 860 L610 600 L660 860 Z" opacity=".85" />
+    </g>
+
+    <!-- The shack: thatch roof, posts, a table and a sunbed -->
+    <g style="fill: var(--wood); stroke: var(--wood)">
+      <rect x="60" y="600" width="12" height="270" stroke="none" />
+      <rect x="300" y="600" width="12" height="270" stroke="none" />
+      <rect x="540" y="600" width="12" height="270" stroke="none" />
+      <path d="M0 610 L250 490 L620 600 L600 618 Z" stroke="none" />
+      <path d={fringe} fill="none" stroke-width="6" stroke-linejoin="round" />
+      <rect x="150" y="790" width="130" height="10" rx="3" stroke="none" />
+      <rect x="160" y="800" width="8" height="66" stroke="none" />
+      <rect x="262" y="800" width="8" height="66" stroke="none" />
+    </g>
+    <!-- String lights -->
+    <path d={`M40 610 ${bulbs.map((b) => `L${b.x.toFixed(1)} ${b.y.toFixed(1)}`).join(' ')}`} fill="none" style="stroke: var(--wood)" stroke-width="2" />
+    <g style="opacity: var(--lights)" data-lights>
+      {bulbs.map((b) => <circle cx={b.x.toFixed(1)} cy={(b.y + 6).toFixed(1)} r="26" fill="url(#bulbglow)" />)}
+    </g>
+    {bulbs.map((b) => <circle class="bulb" cx={b.x.toFixed(1)} cy={(b.y + 6).toFixed(1)} r="5" style="fill: var(--bulb)" />)}
+    </g>
+    <!-- Sunbed and umbrella -->
+    <g class="beachset">
+      <path d="M760 870 l40 -38 h150 l12 38" fill="none" style="stroke: var(--wood)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M940 832 l50 -50" fill="none" style="stroke: var(--wood)" stroke-width="9" stroke-linecap="round" />
+      <path d="M1180 870 L1196 720" style="stroke: var(--wood)" stroke-width="6" />
+      <path d="M1100 735 Q1196 655 1292 735 Z" style="fill: var(--umbrella)" />
+    </g>
+  </svg>
+
+  <div class="hero-copy">
+    <p class="where" data-hero-in>Querim (Keri) beach · the northern tip of Goa</p>
+    <h1 id="hero-title">
+      <span class="line"><span data-hero-line>Ajoba</span></span>
+      <span class="line"><span data-hero-line>Gods <em>Gift</em></span></span>
+      <span class="line"><span data-hero-line>Shack</span></span>
+    </h1>
+    <p class="lede" data-hero-in>Seafood, sunbeds and sunsets on one of Goa’s quietest beaches. Breakfast to dinner, 8 AM – 11 PM, every day.</p>
+    <div class="ctas" data-hero-in>
+      <a class="btn orange" href="/menu"><Icon name="menu" />See the menu</a>
+      <a class="btn light" href={wa('Hi Ajoba! I’d like to book a table / sunbeds for ')} target="_blank" rel="noopener"><Icon name="wa" />Book on WhatsApp</a>
+    </div>
+    <a class="rating" href={site.reviewsUrl} target="_blank" rel="noopener" data-hero-in>
+      <span class="stars" aria-hidden="true">★★★★★</span>
+      {site.rating} on Google · {site.ratingCount} reviews
+    </a>
+  </div>
+
+  <div class="dayclock" aria-hidden="true">
+    <Icon name="sun" />
+    <span>Scroll through a day at Ajoba</span>
+    <span class="track"><i data-clock-bar></i></span>
+    <b data-clock>8:00 AM</b>
+  </div>
+</section>
