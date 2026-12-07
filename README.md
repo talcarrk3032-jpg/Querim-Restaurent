@@ -68,4 +68,6 @@ npm run preview
 
 ## Deploying
 
-This is a static site, so any static host works. On Vercel, import the repo: the framework is detected as Astro, and `vercel.json` adds security and cache headers. Until `SITE_URL` is set, the canonical URLs assume `https://ajoba-gods-gift-shack.vercel.app`.
+**Live at https://querim-cafe.vercel.app.** It's on Vercel (lyvena/ajoba-gods-gift-shack), connected to this GitHub repo, so every push to `main` deploys. The old address ajoba-gods-gift-shack.vercel.app still works too.
+
+This is a static site, so any static host works. On Vercel, import the repo: the framework is detected as Astro, and `vercel.json` adds security and cache headers. Until `SITE_URL` is set, the canonical URLs assume `https://querim-cafe.vercel.app`.
