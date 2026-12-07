@@ -8,5 +8,6 @@ export default defineConfig({
   site,
   output: 'static',
   trailingSlash: 'never',
-  integrations: [sitemap()],
+  // The printable table card is for staff, not for search engines.
+  integrations: [sitemap({ filter: (page) => !page.includes('/table-card') })],
 });

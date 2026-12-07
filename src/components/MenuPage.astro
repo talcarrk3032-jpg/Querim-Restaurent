@@ -1,0 +1,128 @@
+---
+// The menu, in English (/menu) or Russian (/ru/menu). Both read src/data/menu.ts.
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import { menu } from '../data/menu';
+import { site, wa } from '../data/site';
+
+interface Props { lang: 'en' | 'ru' }
+const { lang } = Astro.props;
+const ru = lang === 'ru';
+const count = menu.reduce((n, g) => n + g.sections.reduce((m, s) => m + s.items.length, 0), 0);
+const isPrice = (p: string) => /^[\d/ ]+$/.test(p);
+const fmt = (p: string) => (isPrice(p) ? p.split('/').map((x) => `₹${x.trim()}`).join(' / ') : ru ? 'По размеру' : p);
+
+const t = ru
+  ? {
+      title: `Меню · ${site.name}, пляж Кери`,
+      description: `Меню ${site.name} на пляже Кери (Querim), Северный Гоа: свежие морепродукты, гоанская кухня, завтраки, индийские, китайские и тайские блюда, соки и коктейли. Открыто с 8:00 до 23:00.`,
+      kicker: 'Пляж Кери (Querim) · открыто 8:00 – 23:00',
+      sub: 'Меню пляжного шека',
+      intro: 'От утренней яичницы до вечернего улова. Рыбу и морепродукты покупаем свежими, поэтому цена зависит от размера — спросите, что привезли сегодня.',
+      catch: 'Что сегодня в улове?',
+      catchMsg: 'Здравствуйте! Какой сегодня свежий улов?',
+      switchLabel: 'English menu',
+      switchHref: '/menu',
+      sections: 'Разделы меню',
+      search: 'Поиск по меню',
+      placeholder: `Поиск среди ${count} блюд и напитков…`,
+      fav: 'выбор гостей',
+      favTitle: 'Гости хвалят это блюдо в отзывах Google',
+      must: 'советуем',
+      house: 'фирменное',
+      empty: 'Ничего не нашлось — спросите нас, возможно, приготовим.',
+      foot: [
+        '<b>О ценах:</b> в индийских рупиях. Цены могут меняться в зависимости от сезона; рыба и морепродукты — по размеру, в день заказа. Уточняйте у нашей команды при заказе.',
+        '<b>Аллергия или без острого?</b> Скажите при заказе — кухня всё учтёт.',
+        'Крепкие напитки подаём по 60 мл. Алкоголь — только для совершеннолетних, в соответствии с законами Гоа. Пейте ответственно.',
+      ],
+    }
+  : {
+      title: `Menu · ${site.name}, Querim beach`,
+      description: `The menu at ${site.name} on Querim (Keri) beach: fresh seafood, Goan specials, breakfast, Indian, Chinese, Thai, juices and cocktails. Open 8 AM – 11 PM.`,
+      kicker: 'Querim (Keri) beach · open 8 AM – 11 PM',
+      sub: 'Beach Shack menu',
+      intro: 'From breakfast eggs to the evening’s catch. Fish and seafood are bought fresh, so they’re priced by size — ask what came in today.',
+      catch: 'Today’s catch?',
+      catchMsg: 'Hi Ajoba! What’s the fresh catch today?',
+      switchLabel: 'Меню на русском',
+      switchHref: '/ru/menu',
+      sections: 'Menu sections',
+      search: 'Search the menu',
+      placeholder: `Search ${count} dishes and drinks…`,
+      fav: 'guests’ pick',
+      favTitle: 'Praised in our Google reviews',
+      must: 'must try',
+      house: 'house special',
+      empty: 'Nothing matches that — ask us, we might still make it.',
+      foot: [
+        '<b>About prices:</b> in Indian rupees. Prices can change with the season; fish and seafood are priced by size on the day. Please check with our team when you order.',
+        '<b>Allergies or no spice?</b> Tell us when you order and the kitchen will adjust.',
+        'Spirits are served by the 60 ml. Alcohol is served to adults only, within Goa’s legal drinking age. Please drink responsibly.',
+      ],
+    };
+---
+<Base page={ru ? '/ru/menu' : '/menu'} variant="menu" lang={lang} title={t.title} description={t.description}>
+  <section class="menu-cover">
+    <div class="wrap">
+      <p class="kicker" style="color:#fff">{t.kicker}</p>
+      <h1>Ajoba Gods Gift<span>{t.sub}</span></h1>
+      <p>{t.intro}</p>
+      <div class="contacts">
+        <a class="btn marigold" href={wa(t.catchMsg)} target="_blank" rel="noopener"><Icon name="wa" />{t.catch}</a>
+        <a class="btn light" href={`tel:${site.phone}`}><Icon name="phone" />{site.phoneDisplay}</a>
+        <a class="btn ghost-light" href={t.switchHref} hreflang={ru ? 'en' : 'ru'} lang={ru ? 'en' : 'ru'}>{t.switchLabel}</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="menu-tools">
+    <div class="wrap">
+      <nav class="cats" aria-label={t.sections} data-cats>
+        {menu.map((g) => <a href={`#${g.id}`}>{ru ? g.ru : g.title}</a>)}
+      </nav>
+      <label class="search">
+        <span class="sr">{t.search}</span>
+        <Icon name="search" />
+        <input type="search" placeholder={t.placeholder} data-msearch />
+      </label>
+    </div>
+  </div>
+
+  <section class="menu-body">
+    <div class="wrap">
+      {menu.map((g) => (
+        <section class="mgroup" id={g.id} data-mgroup aria-labelledby={`${g.id}-t`}>
+          <header data-reveal>
+            <h2 id={`${g.id}-t`}>{ru ? g.ru : g.title}</h2>
+            <p>{ru ? g.blurbRu : g.blurb}</p>
+          </header>
+          <div class="msections">
+            {g.sections.map((s) => (
+              <div class="msection" data-msection>
+                <h3>{ru ? s.ru : s.title}</h3>
+                {s.note && <p class="snote">{ru ? s.noteRu : s.note}</p>}
+                {s.items.map((i) => (
+                  <div class="mitem" data-mitem data-text={`${i.name} ${i.ru} ${i.desc ?? ''} ${i.descRu ?? ''} ${s.title} ${s.ru}`.toLowerCase()}>
+                    <span class="n">
+                      {ru ? i.ru : i.name}
+                      {i.tag && <span class={`tag ${i.tag}`}>{i.tag === 'must' ? t.must : t.house}</span>}
+                      {i.fav && <span class="fav" title={t.favTitle}>{t.fav}</span>}
+                    </span>
+                    <span class={`p${isPrice(i.price) ? '' : ' mkt'}`}>{fmt(i.price)}</span>
+                    {ru && i.ru !== i.name && <span class="en" lang="en">{i.name}</span>}
+                    {(ru ? i.descRu : i.desc) && <span class="d">{ru ? i.descRu : i.desc}</span>}
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </section>
+      ))}
+      <p class="menu-empty" hidden data-mempty>{t.empty}</p>
+      <div class="menu-foot">
+        {t.foot.map((f) => <p set:html={f} />)}
+      </div>
+    </div>
+  </section>
+</Base>

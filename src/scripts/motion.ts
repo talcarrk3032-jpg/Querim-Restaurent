@@ -24,7 +24,8 @@ function updateStatus() {
   $$('[data-status]').forEach((el) => {
     el.classList.toggle('closed', !open);
     const label = el.querySelector('span:last-child') || el.querySelector('span');
-    if (label) label.textContent = open ? 'Open now · until 11 PM' : 'Closed now · opens 8 AM';
+    const ru = document.documentElement.lang === 'ru';
+    if (label) label.textContent = ru ? (open ? 'Открыто · до 23:00' : 'Закрыто · откроемся в 8:00') : open ? 'Open now · until 11 PM' : 'Closed now · opens 8 AM';
   });
 }
 updateStatus();

@@ -25,7 +25,8 @@ export const site = {
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Ajoba%20Gods%20Gift%20Shack&query_place_id=ChIJ_wAG9c7vvzsR2hPaiETgSJk',
   directionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=15.7076343,73.6936133&destination_place_id=ChIJ_wAG9c7vvzsR2hPaiETgSJk',
   reviewsUrl: 'https://search.google.com/local/reviews?placeid=ChIJ_wAG9c7vvzsR2hPaiETgSJk',
-  writeReviewUrl: 'https://search.google.com/local/writereview?placeid=ChIJ_wAG9c7vvzsR2hPaiETgSJk',
+  // The owner's own Google Maps link for leaving a review — keep it exactly as given.
+  writeReviewUrl: 'https://maps.app.goo.gl/hXNUmD89J6Pdm2M2A',
   // Google rating when the site was built (7 Dec 2026). Update it now and then.
   rating: 4.7,
   ratingCount: 48,

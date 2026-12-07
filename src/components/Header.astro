@@ -2,16 +2,25 @@
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import { site, wa } from '../data/site';
-interface Props { page: string }
-const { page } = Astro.props;
-const links = [
-  { href: '/#day', label: 'The day' },
-  { href: '/menu', label: 'Menu' },
-  { href: '/#reviews', label: 'Reviews' },
-  { href: '/#celebrate', label: 'Groups' },
-  { href: '/#find-us', label: 'Find us' },
-];
-const hello = wa('Hi Ajoba! I found you on your website. ');
+interface Props { page: string; lang?: 'en' | 'ru' }
+const { page, lang = 'en' } = Astro.props;
+const ru = lang === 'ru';
+const links = ru
+  ? [
+      { href: '/#day', label: 'День' },
+      { href: '/ru/menu', label: 'Меню' },
+      { href: '/#reviews', label: 'Отзывы' },
+      { href: '/#celebrate', label: 'Группы' },
+      { href: '/#find-us', label: 'Как добраться' },
+    ]
+  : [
+      { href: '/#day', label: 'The day' },
+      { href: '/menu', label: 'Menu' },
+      { href: '/#reviews', label: 'Reviews' },
+      { href: '/#celebrate', label: 'Groups' },
+      { href: '/#find-us', label: 'Find us' },
+    ];
+const hello = wa(ru ? 'Здравствуйте! Нашёл(ла) вас на сайте. ' : 'Hi Ajoba! I found you on your website. ');
 ---
 <header class="header" data-header>
   <div class="bar">
@@ -19,10 +28,10 @@ const hello = wa('Hi Ajoba! I found you on your website. ');
     <nav class="nav" aria-label="Main">
       {links.map((l) => <a href={l.href} aria-current={l.href === page ? 'page' : undefined}>{l.label}</a>)}
     </nav>
-    <span class="status" data-status><i></i><span>Open 8 AM – 11 PM</span></span>
+    <span class="status" data-status><i></i><span>{ru ? 'Открыто 8:00 – 23:00' : 'Open 8 AM – 11 PM'}</span></span>
     <a class="btn wa" href={hello} target="_blank" rel="noopener"><Icon name="wa" />WhatsApp</a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="drawer" data-burger>
-      <span></span><span></span><span></span><b class="sr">Open menu</b>
+      <span></span><span></span><span></span><b class="sr">{ru ? 'Открыть меню' : 'Open menu'}</b>
     </button>
   </div>
 </header>

@@ -1,13 +1,19 @@
 ---
 import '@fontsource/kalam/400.css';
 import '@fontsource/kalam/700.css';
+import '@fontsource/caveat/cyrillic-400.css';
+import '@fontsource/caveat/cyrillic-700.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../data/site';
 
-interface Props { title: string; description: string; page: string; variant?: 'site' | 'menu'; noindex?: boolean }
-const { title, description, page, variant = 'site', noindex = false } = Astro.props;
+interface Props { title: string; description: string; page: string; variant?: 'site' | 'menu'; noindex?: boolean; lang?: 'en' | 'ru' }
+const { title, description, page, variant = 'site', noindex = false, lang = 'en' } = Astro.props;
+// The menu exists in English and Russian; tell search engines about both.
+const alternates = page === '/menu' || page === '/ru/menu'
+  ? [{ lang: 'en', href: new URL('/menu', Astro.site).href }, { lang: 'ru', href: new URL('/ru/menu', Astro.site).href }]
+  : [];
 const canonical = new URL(page === '/' ? '/' : page, Astro.site).href;
 const og = new URL('/og.jpg', Astro.site).href;
 
@@ -19,7 +25,7 @@ const ld = {
   image: og,
   telephone: site.phone,
   priceRange: '₹₹',
-  servesCuisine: ['Seafood', 'Goan', 'Indian', 'Chinese', 'Continental'],
+  servesCuisine: ['Seafood', 'Goan', 'Indian', 'Chinese', 'Thai', 'Continental'],
   hasMenu: new URL('/menu', Astro.site).href,
   acceptsReservations: true,
   address: {
@@ -42,13 +48,14 @@ const ld = {
 };
 ---
 <!doctype html>
-<html lang="en-IN" data-page={variant}>
+<html lang={lang === 'ru' ? 'ru' : 'en-IN'} data-page={variant}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#f2621b" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -60,18 +67,18 @@ const ld = {
     <meta property="og:image" content={og} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:locale" content="en_IN" />
+    <meta property="og:locale" content={lang === 'ru' ? 'ru_RU' : 'en_IN'} />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify(ld)} />
     <script is:inline>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('reduce');</script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
-    <Header page={page} />
+    <a class="skip" href="#main">{lang === 'ru' ? 'К содержанию' : 'Skip to content'}</a>
+    <Header page={page} lang={lang} />
     <main id="main">
       <slot />
     </main>
-    <Footer />
+    <Footer lang={lang} />
     <script>
       import '../scripts/motion.ts';
     </script>

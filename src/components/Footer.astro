@@ -1,42 +1,48 @@
 ---
 import Icon from './Icon.astro';
 import { site, wa } from '../data/site';
+interface Props { lang?: 'en' | 'ru' }
+const { lang = 'en' } = Astro.props;
+const ru = lang === 'ru';
 const year = new Date().getFullYear();
+const t = ru
+  ? { big: 'До встречи на пляже.', open: 'Открыто каждый день', hours: '8:00 – 23:00', meals: 'Завтрак, обед, закат и ужин', dir: 'Как добраться', talk: 'Связаться с нами', call: 'Позвонить', review: 'Оставить отзыв в Google', photos: 'Фото наших гостей с Google Карт. Пейте ответственно.', hi: 'Здравствуйте! ' }
+  : { big: 'See you on the sand.', open: 'Open every day', hours: '8:00 AM – 11:00 PM', meals: 'Breakfast, lunch, sunset & dinner', dir: 'Get directions', talk: 'Talk to us', call: 'Call', review: 'Review us on Google', photos: 'Photos by our guests on Google Maps. Please drink responsibly.', hi: 'Hi Ajoba! ' };
 ---
 <footer class="footer">
   <div class="wrap">
     <div class="cols">
       <div>
-        <p class="big">See you on the sand.</p>
+        <p class="big">{t.big}</p>
         <p>{site.name} · {site.address.line}</p>
       </div>
       <div>
-        <h3>Open every day</h3>
+        <h3>{t.open}</h3>
         <ul>
-          <li>8:00 AM – 11:00 PM</li>
-          <li>Breakfast, lunch, sunset & dinner</li>
-          <li><a href={site.directionsUrl} target="_blank" rel="noopener">Get directions</a></li>
+          <li>{t.hours}</li>
+          <li>{t.meals}</li>
+          <li><a href={site.directionsUrl} target="_blank" rel="noopener">{t.dir}</a></li>
         </ul>
       </div>
       <div>
-        <h3>Talk to us</h3>
+        <h3>{t.talk}</h3>
         <ul>
-          <li><a href={wa('Hi Ajoba! ')} target="_blank" rel="noopener">WhatsApp {site.whatsappDisplay}</a></li>
-          <li><a href={`tel:${site.phone}`}>Call {site.phoneDisplay}</a></li>
+          <li><a href={wa(t.hi)} target="_blank" rel="noopener">WhatsApp {site.whatsappDisplay}</a></li>
+          <li><a href={`tel:${site.phone}`}>{t.call} {site.phoneDisplay}</a></li>
           <li><a href={`https://www.instagram.com/${site.instagram}/`} target="_blank" rel="noopener">Instagram @{site.instagram}</a></li>
-          <li><a href={site.writeReviewUrl} target="_blank" rel="noopener">Review us on Google</a></li>
+          <li><a href={site.writeReviewUrl} target="_blank" rel="noopener">{t.review}</a></li>
         </ul>
       </div>
     </div>
     <div class="fine">
       <span>© {year} {site.name}, Querim, Goa.</span>
-      <span>Photos by our guests on Google Maps. Please drink responsibly.</span>
+      <span>{t.photos}</span>
     </div>
   </div>
 </footer>
-<a class="fab" href={wa('Hi Ajoba! ')} target="_blank" rel="noopener" aria-label={`WhatsApp ${site.name}`}><Icon name="wa" /></a>
+<a class="fab" href={wa(t.hi)} target="_blank" rel="noopener" aria-label={`WhatsApp ${site.name}`}><Icon name="wa" /></a>
 <nav class="actionbar" aria-label="Quick actions">
   <a href={`tel:${site.phone}`}><Icon name="phone" />Call</a>
-  <a class="wa" href={wa('Hi Ajoba! ')} target="_blank" rel="noopener"><Icon name="wa" />WhatsApp</a>
+  <a class="wa" href={wa(t.hi)} target="_blank" rel="noopener"><Icon name="wa" />WhatsApp</a>
   <a href={site.directionsUrl} target="_blank" rel="noopener"><Icon name="pin" />Directions</a>
 </nav>
