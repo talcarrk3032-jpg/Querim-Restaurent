@@ -1,3 +1,2 @@
 User-agent: *
-Allow: /
-Sitemap: https://querim-cafe.vercel.app/sitemap-index.xml
+Disallow: /
